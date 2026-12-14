@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.elevationmobile.preview.timetwinn",
+      "sha256_cert_fingerprints": [
+        "7B:8D:D2:7A:80:DC:BE:41:9D:F4:CB:CD:3C:7A:B8:6D:76:72:0C:42:F8:0D:33:CF:D8:D5:3B:66:CC:9F:97:FA",
+        "A2:C5:57:AF:F6:7A:9A:89:7A:07:80:6D:11:04:66:F8:D9:17:48:A7:59:7A:73:3E:88:F0:F4:AD:FA:2A:F4:4F"
+      ]
+    }
+  }
+]

@@ -1,0 +1,5 @@
+/* An invite link's page (timetwinn#94): the testers' page look (/testers/style.css), with its button as a link. */
+.invite-go { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; margin-top: 1.75rem; }
+.invite-go:focus-visible { outline: 3px solid var(--ocean); outline-offset: 3px; }
+.invite-note { margin-top: 1.125rem; font-size: 1rem; line-height: 1.5; }
+.invite-note a { font-weight: 700; }

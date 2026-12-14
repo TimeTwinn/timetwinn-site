@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2T72ZYDM3U.com.elevationmobile.preview.timetwinn"],
+        "components": [{ "/": "/i/*", "comment": "Invite links (timetwinn#94)" }]
+      }
+    ]
+  }
+}
