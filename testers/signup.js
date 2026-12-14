@@ -32,7 +32,7 @@
   setTimeout(function () { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
 
   var NEXT = {
-    android: "<b>Android:</b> the app comes the same day, in an email from Firebase.",
+    android: "<b>Android:</b> the app comes within a day, from Google Play.",
     iphone: "<b>iPhone:</b> the app comes within a day or two, in an email from Apple's TestFlight."
   };
 
@@ -43,6 +43,7 @@
   form.addEventListener("change", function (e) {
     if (e.target.name === "phone") {
       nextLine.innerHTML = NEXT[e.target.value];
+      $("email-android").hidden = e.target.value !== "android";
       mark("phone", true);
     }
   });
@@ -142,9 +143,9 @@
       ? "We have <b>" + email + "</b>, so there's nothing more to do. Your invite goes there."
       : "Thank you for being one of the first. Here's what happens next.";
     var steps = row.phone === "android" ? [
-      "The same day, an email from <b>Firebase App Distribution</b> comes to <b>" + email + "</b>.",
-      "Tap its link and install the <b>App Tester</b> app. You only do this once.",
-      "In App Tester, install <b>TimeTwinn Preview</b>. Updates arrive there too."
+      "Within a day, we add <b>" + email + "</b> to TimeTwinn's testers on Google Play and email you a link.",
+      "Open the link on your Android phone and tap <b>Become a tester</b>.",
+      "Tap <b>Download it on Google Play</b>. <b>TimeTwinn Preview</b> installs like any app and updates itself."
     ] : [
       "Within a day or two, an email from Apple's <b>TestFlight</b> comes to <b>" + email + "</b>.",
       "Install <b>TestFlight</b> from the App Store, if you don't have it.",

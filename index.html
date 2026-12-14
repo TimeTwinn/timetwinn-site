@@ -162,6 +162,12 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 @keyframes wonder { 50% { transform: scale(1.08); } }
 /* At large text the words drop under the faces instead of breaking mid-word. */
 .twin-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 11rem; }
+/* The pair on the card is made up to show the idea, so the card says so. */
+.twin-tag {
+  align-self: flex-start; margin: 0 0 .25rem; padding: .125rem .5rem; border-radius: 999px;
+  background: var(--paper-2); color: var(--ink-2);
+  font: 700 .75rem/1.3 var(--text); letter-spacing: .06em; text-transform: uppercase;
+}
 .twin-names { font: 600 .9375rem/1.3 var(--text); }
 .twin-names b { font-weight: 800; }
 .twin-names .amp { color: #DD1040; font-weight: 800; }
@@ -324,6 +330,7 @@ h1 span { display: inline-block; }
       <figcaption class="twin-card" aria-hidden="true">
         <span class="faces"><img alt="" src="img/people/kwame.webp" width="144" height="144"><span class="slot"><img alt="" src="img/people/maya.webp" width="144" height="144"></span></span>
         <span class="twin-text">
+          <span class="twin-tag">Example</span>
           <span class="twin-names"><b>Kwame</b> in Accra <span class="amp">&amp;</span> <b>Maya</b> in Toronto</span>
           <span class="twin-date">Both born 14 March</span>
         </span>

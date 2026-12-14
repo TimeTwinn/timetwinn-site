@@ -183,6 +183,8 @@ input[type="text"]:focus, input[type="email"]:focus {
 .field.bad input { border-color: var(--rose-ink); }
 .hint { margin: 0; font: 600 .875rem/1.4 var(--text); color: var(--rose-ink); }
 .hint:not([hidden]) { animation: rise .32s var(--spring) both; }
+.note { margin: 0; font: 500 .875rem/1.4 var(--text); color: var(--ink-2); }
+.note:not([hidden]) { animation: rise .32s var(--spring) both; }
 
 .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .75rem; }
 .choice { position: relative; display: block; cursor: pointer; }
@@ -296,7 +298,7 @@ input[type="text"]:focus, input[type="email"]:focus {
 /* Reduce Motion: nothing turns, pulses or slides; things fade in. ------- */
 @media (prefers-reduced-motion: reduce) {
   .hero-mark .mark, .mark .star, .sky-glow, .orbit-dot, .eyebrow::before, .now-dot, .go-busy { animation: none !important; }
-  .orbit, .now-chip, .sheet, .view-done:not([hidden]), .steps li, .hint:not([hidden]), .problem, .next:not(:empty) { animation: fade .4s ease both !important; }
+  .orbit, .now-chip, .sheet, .view-done:not([hidden]), .steps li, .hint:not([hidden]), .note:not([hidden]), .problem, .next:not(:empty) { animation: fade .4s ease both !important; }
   .ready .sky { transition: none; }
   .choice-face, .go, input { transition: none; }
   .go[aria-busy="true"] .go-busy { opacity: 0; }
