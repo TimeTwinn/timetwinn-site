@@ -9,7 +9,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var form = $("form"), go = $("go"), problem = $("problem"), nextLine = $("next-line");
   var nameIn = $("first_name"), emailIn = $("email");
-  var token = null, sending = false;
+  var token = null, sending = false, started = false;
+  // The form's moments, for the site's analytics (analytics.js): someone starts typing, sends, is refused or gets in.
+  function track(name, props) { if (window.ttTrack) window.ttTrack(name, props); }
   // Our hosted copy is the preview Patricia looks at: its host may not call her Supabase, so
   // it says so, and a press shows the next screens without sending anything.
   var preview = /(^|\.)elevationmobile\.app$/.test(location.hostname) || /[?&]preview\b/.test(location.search);
@@ -63,11 +65,16 @@
   function emailOk() { var v = emailIn.value.trim(); return v.length >= 3 && v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
   nameIn.addEventListener("blur", function () { if (nameIn.value) mark("first_name", nameOk()); });
   emailIn.addEventListener("blur", function () { if (emailIn.value) mark("email", emailOk()); });
+  form.addEventListener("input", function () { if (!started) { started = true; track("tester_form_started"); } });
   nameIn.addEventListener("input", function () { if (nameOk()) mark("first_name", true); });
   emailIn.addEventListener("input", function () { if (emailOk()) mark("email", true); });
   nameIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); emailIn.focus(); } });
 
-  function say(text) { problem.textContent = text; problem.hidden = !text; }
+  var lastStatus = null;
+  function say(text) {
+    problem.textContent = text; problem.hidden = !text;
+    if (text) track("tester_form_failed", { shown: text, status: lastStatus });
+  }
   function busy(on) {
     sending = on;
     go.setAttribute("aria-busy", on ? "true" : "false");
@@ -108,6 +115,7 @@
     say("");
     var okName = nameOk(), okEmail = emailOk(), p = phone();
     mark("first_name", okName); mark("email", okEmail); mark("phone", !!p);
+    if (!okName || !okEmail || !p) track("tester_form_incomplete", { name_ok: okName, email_ok: okEmail, phone_chosen: !!p });
     if (!okName) { nameIn.focus(); return; }
     if (!okEmail) { emailIn.focus(); return; }
     if (!p) { form.querySelector('input[name="phone"]').focus(); return; }
@@ -115,8 +123,11 @@
     var row = { first_name: nameIn.value.trim(), email: emailIn.value.trim().toLowerCase(), phone: p };
     if (preview) return done(row, false);
     busy(true);
+    lastStatus = null;
+    track("tester_form_submitted", { phone: p });
     join(row).then(function (r) {
       busy(false);
+      lastStatus = r.status;
       if (r.status === 200 && (r.data === "added" || r.data === "already")) return done(row, r.data === "already");
       if (r.status === 429) return say("Lots of people are signing up right now. Please try again in a moment.");
       if (r.status === 400 && r.data && r.data.code === "23514") {
@@ -126,6 +137,7 @@
       say("That didn't go through. Please try again in a moment.");
     }, function (err) {
       busy(false);
+      lastStatus = (err && err.status) || "network";
       if (err && err.status === 429) return say("Lots of people are signing up right now. Please try again in a moment.");
       say("That didn't go through. Please check your connection and try again.");
     });
@@ -135,6 +147,7 @@
   function esc(s) { return s.replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
 
   function done(row, already) {
+    if (!preview) track("tester_form_done", { phone: row.phone, already: !!already });
     // An email breaks only after its @ and before its dots, never mid-word.
     var name = esc(row.first_name), email = esc(row.email).replace(/@/g, "@<wbr>").replace(/\./g, "<wbr>.");
     $("done-eyebrow").textContent = already ? "Already on the list" : "You're in";
