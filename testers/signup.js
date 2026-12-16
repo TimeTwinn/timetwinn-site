@@ -33,8 +33,12 @@
   tick();
   setTimeout(function () { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
 
+  // The internal test's opt-in page (it lets in only the Google accounts on the testers list) and the app's Play listing.
+  var PLAY_OPT_IN = "https://play.google.com/apps/internaltest/4701488851865952143";
+  var PLAY_LISTING = "https://play.google.com/store/apps/details?id=com.elevationmobile.preview.timetwinn";
+
   var NEXT = {
-    android: "<b>Android:</b> the app comes within a day, from Google Play.",
+    android: "<b>Android:</b> the app comes from Google Play, usually within a few hours.",
     iphone: "<b>iPhone:</b> the app comes within a day or two, in an email from Apple's TestFlight."
   };
 
@@ -156,9 +160,9 @@
       ? "We have <b>" + email + "</b>, so there's nothing more to do. Your invite goes there."
       : "Thank you for being one of the first. Here's what happens next.";
     var steps = row.phone === "android" ? [
-      "Within a day, we add <b>" + email + "</b> to TimeTwinn's testers on Google Play and email you a link.",
-      "Open the link on your Android phone and tap <b>Become a tester</b>.",
-      "Tap <b>Download it on Google Play</b>. <b>TimeTwinn Preview</b> installs like any app and updates itself."
+      "We add <b>" + email + "</b> to TimeTwinn's testers on Google Play, usually within a few hours.",
+      "On your Android phone, signed in with that Google account, open <a href=\"" + PLAY_OPT_IN + "\">TimeTwinn's tester page on Google Play</a> and tap <b>Become a tester</b>. It works once we've added you.",
+      "Then tap <a href=\"" + PLAY_LISTING + "\">Download it on Google Play</a>. <b>TimeTwinn Preview</b> installs and updates like any app from Google Play."
     ] : [
       "Within a day or two, an email from Apple's <b>TestFlight</b> comes to <b>" + email + "</b>.",
       "Install <b>TestFlight</b> from the App Store, if you don't have it.",
