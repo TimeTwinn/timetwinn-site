@@ -36,10 +36,13 @@
   // The internal test's opt-in page (it lets in only the Google accounts on the testers list) and the app's Play listing.
   var PLAY_OPT_IN = "https://play.google.com/apps/internaltest/4701488851865952143";
   var PLAY_LISTING = "https://play.google.com/store/apps/details?id=com.elevationmobile.preview.timetwinn";
+  // TestFlight's public invite for TimeTwinn's tester group (up to 100 people), and TestFlight itself on the App Store.
+  var TESTFLIGHT_JOIN = "https://testflight.apple.com/join/4vxW3rvv";
+  var TESTFLIGHT_APP = "https://apps.apple.com/app/testflight/id899247664";
 
   var NEXT = {
     android: "<b>Android:</b> the app comes from Google Play, usually within a few hours.",
-    iphone: "<b>iPhone:</b> the app comes within a day or two, in an email from Apple's TestFlight."
+    iphone: "<b>iPhone:</b> the app comes through Apple's TestFlight, right away."
   };
 
   function phone() {
@@ -164,9 +167,9 @@
       "On your Android phone, signed in with that Google account, open <a href=\"" + PLAY_OPT_IN + "\">TimeTwinn's tester page on Google Play</a> and tap <b>Become a tester</b>. It works once we've added you.",
       "Then tap <a href=\"" + PLAY_LISTING + "\">Download it on Google Play</a>. <b>TimeTwinn Preview</b> installs and updates like any app from Google Play."
     ] : [
-      "Within a day or two, an email from Apple's <b>TestFlight</b> comes to <b>" + email + "</b>.",
-      "Install <b>TestFlight</b> from the App Store, if you don't have it.",
-      "Tap the email's link and install <b>TimeTwinn Preview</b>. Updates arrive there too."
+      "On your iPhone, install <a href=\"" + TESTFLIGHT_APP + "\">TestFlight</a> from the App Store, if you don't have it.",
+      "Open <a href=\"" + TESTFLIGHT_JOIN + "\">TimeTwinn's TestFlight invite</a> and tap <b>Accept</b>, then <b>Install</b>.",
+      "<b>TimeTwinn Preview</b> is on your home screen. Updates arrive in TestFlight."
     ];
     var list = $("done-steps"); list.innerHTML = "";
     steps.forEach(function (s, i) { list.appendChild(el("li", s, i)); });
