@@ -33,15 +33,17 @@
   tick();
   setTimeout(function () { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
 
-  // The internal test's opt-in page (it lets in only the Google accounts on the testers list) and the app's Play listing.
-  var PLAY_OPT_IN = "https://play.google.com/apps/internaltest/4701488851865952143";
+  // Android testers let themselves in: her open Google group (anyone can join) is the closed test's tester list,
+  // so joining it, then Play's closed-testing opt-in, opens the app's Play listing to that Google account.
+  var TESTER_GROUP = "https://groups.google.com/g/pfuglo1";
+  var PLAY_OPT_IN = "https://play.google.com/apps/testing/com.elevationmobile.preview.timetwinn";
   var PLAY_LISTING = "https://play.google.com/store/apps/details?id=com.elevationmobile.preview.timetwinn";
   // TestFlight's public invite for TimeTwinn's tester group (up to 100 people), and TestFlight itself on the App Store.
   var TESTFLIGHT_JOIN = "https://testflight.apple.com/join/4vxW3rvv";
   var TESTFLIGHT_APP = "https://apps.apple.com/app/testflight/id899247664";
 
   var NEXT = {
-    android: "<b>Android:</b> the app comes from Google Play, usually within a few hours.",
+    android: "<b>Android:</b> you join our tester group, then get the app from Google Play.",
     iphone: "<b>iPhone:</b> the app comes through Apple's TestFlight, right away."
   };
 
@@ -160,11 +162,13 @@
     $("done-eyebrow").textContent = already ? "Already on the list" : "You're in";
     $("done-title").innerHTML = already ? "You're already on the list, " + name + "." : "You're in, " + name + "!";
     $("done-lead").innerHTML = already
-      ? "We have <b>" + email + "</b>, so there's nothing more to do. Your invite goes there."
+      ? (row.phone === "android"
+        ? "We have <b>" + email + "</b>. If you don't have the app yet, these steps bring it to your phone."
+        : "We have <b>" + email + "</b>, so there's nothing more to do. Your invite goes there.")
       : "Thank you for being one of the first. Here's what happens next.";
     var steps = row.phone === "android" ? [
-      "We add <b>" + email + "</b> to TimeTwinn's testers on Google Play, usually within a few hours.",
-      "On your Android phone, signed in with that Google account, open <a href=\"" + PLAY_OPT_IN + "\">TimeTwinn's tester page on Google Play</a> and tap <b>Become a tester</b>. It works once we've added you.",
+      "On your Android phone, signed in with the Google account your Play Store uses, open <a href=\"" + TESTER_GROUP + "\">TimeTwinn's tester group</a> and tap <b>Join group</b>.",
+      "Then open <a href=\"" + PLAY_OPT_IN + "\">TimeTwinn's tester page on Google Play</a> and tap <b>Become a tester</b>.",
       "Then tap <a href=\"" + PLAY_LISTING + "\">Download it on Google Play</a>. <b>TimeTwinn Preview</b> installs and updates like any app from Google Play."
     ] : [
       "On your iPhone, install <a href=\"" + TESTFLIGHT_APP + "\">TestFlight</a> from the App Store, if you don't have it.",
