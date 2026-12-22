@@ -1,7 +1,9 @@
 // An invite link's page (timetwinn#94): https://timetwinn.app/i/<code>. Where TimeTwinn is installed the link opens
 // the app itself and this page never shows. Here: "Get TimeTwinn" (the testers' page while TimeTwinn is in testing),
 // on Android Google Play with the code in its install referrer, and "Open it here" (timetwinn://i/<code>) for someone
-// who installed it first. The code is the inviter's and says nothing about them; this page sends it nowhere.
+// who installed it first. The code is the inviter's and leads to their account, so it stays on this page and in those
+// links. The page sends analytics the visit and a recording of it, with the code taken out (/analytics.js): the address
+// goes as /i/.
 (function () {
   "use strict";
   // GitHub Pages answers every address it has no file for with /404.html, which is this page: an invite link
