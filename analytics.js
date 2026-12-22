@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var queue = [];
-  window.ttTrack = function (name, props) { queue.push([name, props || {}]); };
+  window.ttTrack = function (name, props, how) { queue.push([name, props || {}, how]); };
   if (location.hostname !== "timetwinn.app" && location.hostname !== "www.timetwinn.app") return;
 
   // An invite link's address holds the inviter's code (timetwinn.app/i/<code>), and a code leads to their account. The
@@ -31,6 +31,31 @@
     });
     return v;
   }
+
+  // A page where nothing moves makes a recording that holds the page and no length, so how long it was read is sent on its
+  // own: the library's page-leave event goes only when a page closes, which a phone often skips. Each time the page leaves
+  // the screen, `page_left` says how many seconds it was on it and how far down the visitor got, as a percent of the page:
+  // 100 is the end. Coming back starts a new count of seconds. Under a second is not a read. No text and nothing typed is
+  // in it, and it goes the way of every event here: never from a visitor who opted out (Do Not Track or Global Privacy
+  // Control).
+  var since = null, deepest = 0;   // when this look began; the lowest point of the page seen, in pixels
+  function deeper() { deepest = Math.max(deepest, window.scrollY + window.innerHeight); }
+  function shown() { if (since === null) { since = performance.now(); deeper(); } }
+  function left() {
+    if (since === null) return;
+    var ms = performance.now() - since;
+    since = null;
+    deeper();
+    // Against the page's height now, since pictures can make it grow after it opens.
+    var percent = Math.min(100, Math.round(deepest / Math.max(document.documentElement.scrollHeight, window.innerHeight) * 100));
+    // sendBeacon outlives the page; an ordinary request is dropped when the browser goes to the background.
+    if (ms >= 1000) window.ttTrack("page_left", { seconds: Math.round(ms / 1000), read_to_percent: percent }, { transport: "sendBeacon", send_instantly: true });
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") shown(); else left(); });
+  window.addEventListener("pagehide", left);   // Safari can leave a page without the change above
+  window.addEventListener("pageshow", function () { if (document.visibilityState === "visible") shown(); });
+  window.addEventListener("scroll", deeper, { passive: true });
+  if (document.visibilityState === "visible") shown();
 
   // The public project key: it can only send events (the apps carry the same one).
   var KEY = "phc_BJzBkJqDqQVuCQzabN7kdnxCLaiZzUJeHLP93d65HkFZ";
@@ -79,8 +104,8 @@
       var ph = made && made.capture ? made : window.posthog;
       // Automated browsers (our own checks, crawlers) are test traffic, as the apps mark theirs.
       ph.register({ platform: "web", environment: "production", site: "timetwinn.app", is_test: navigator.webdriver === true });
-      window.ttTrack = function (name, props) { ph.capture(name, props || {}); };
-      queue.forEach(function (q) { ph.capture(q[0], q[1]); });
+      window.ttTrack = function (name, props, how) { ph.capture(name, props || {}, how); };
+      queue.forEach(function (q) { ph.capture(q[0], q[1], q[2]); });
       queue = [];
     };
     document.head.appendChild(s);
