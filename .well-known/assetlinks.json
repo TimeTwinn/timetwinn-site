@@ -6,7 +6,21 @@
       "package_name": "com.elevationmobile.preview.timetwinn",
       "sha256_cert_fingerprints": [
         "7B:8D:D2:7A:80:DC:BE:41:9D:F4:CB:CD:3C:7A:B8:6D:76:72:0C:42:F8:0D:33:CF:D8:D5:3B:66:CC:9F:97:FA",
-        "A2:C5:57:AF:F6:7A:9A:89:7A:07:80:6D:11:04:66:F8:D9:17:48:A7:59:7A:73:3E:88:F0:F4:AD:FA:2A:F4:4F"
+        "A2:C5:57:AF:F6:7A:9A:89:7A:07:80:6D:11:04:66:F8:D9:17:48:A7:59:7A:73:3E:88:F0:F4:AD:FA:2A:F4:4F",
+        "8B:97:44:51:2D:90:F3:C1:65:02:CF:40:9B:02:49:34:91:A3:34:07:E2:52:2D:48:33:00:B4:DB:D2:4E:81:51",
+        "AE:68:E5:87:3A:23:1B:5E:F6:07:51:B8:B8:02:D2:2E:A9:73:53:AD:5D:C6:88:A5:5A:88:A4:9E:22:37:A2:A3"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.timetwinn",
+      "sha256_cert_fingerprints": [
+        "4A:19:BC:05:26:5F:CC:39:E3:C3:19:0F:7C:54:E6:4E:A5:FA:51:E6:CC:66:F8:20:3D:F1:D6:E0:1D:1B:12:3E",
+        "EF:0B:B4:DF:72:61:7E:79:97:1D:D3:5D:5E:09:A4:2F:E2:B9:AD:7A:60:74:2D:15:1B:FB:AA:B8:4E:E5:A0:AD",
+        "C9:07:98:6D:11:AA:F4:C1:B3:85:E4:3B:3E:2E:4C:7B:6E:2D:F8:30:46:74:82:41:85:D9:AB:D2:B9:1D:85:56"
       ]
     }
   }
